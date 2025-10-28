@@ -32,3 +32,10 @@
 - **Deliverables:** Maps, analytics notebooks, trained models, policy-ready brief
 
 ---
+
+## 🧭 Hosting
+
+- **URL:** [Frankston coastal foreshore (~11 km)](https://coastal-shoreline-project-front-end.vercel.app/)  
+- **apps:** Hosted both Backend and frontend  
+
+---
