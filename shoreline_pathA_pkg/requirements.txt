@@ -1,9 +1,6 @@
 
 fastapi
 uvicorn
-rasterio
-shapely
-pyproj
 pandas
 numpy
 pytz

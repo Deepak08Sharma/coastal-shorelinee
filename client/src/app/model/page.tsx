@@ -42,11 +42,11 @@ const ModelDemoPage = () => {
     {
       id: "long-term",
       title: "Long-Term Model",
-      duration: "1 Month",
+      duration: "100 years",
       icon: Calendar,
       color: "from-teal-500 to-green-500",
       description:
-        "Forecast coastal changes over a full month. Ideal for planning coastal protection measures and infrastructure.",
+        "Forecast coastal changes over next 100 years. Ideal for planning coastal protection measures and infrastructure.",
       features: [
         "Weekly trend analysis",
         "Climate pattern integration",
@@ -72,10 +72,35 @@ const ModelDemoPage = () => {
     }
 
     try {
-      // Check if we should use mock data or real API
-      const useMockData = process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true";
+      // Long-term model loads data directly from GeoJSON files (no API call needed)
+      if (modelId === "long-term") {
+        // Load GeoJSON data directly from public folder
+        const shorelineResponse = await fetch('/frankston_shorelines_annual_2035_2100.geojson');
+        const shorelineData = await shorelineResponse.json();
+
+        setResults({
+          modelId,
+          modelTitle: model.title,
+          duration: model.duration,
+          data: {
+            predictions: shorelineData.features || [],
+          },
+          timestamp: new Date(),
+          modelInfo: {
+            type: 'long_term',
+            duration: '100_years',
+            source: 'Pre-computed GeoJSON data (2035-2100)',
+          },
+        });
+        setActiveModel(modelId);
+        setLongTermLoading(false);
+        return;
+      }
+
+      // Short-term model uses API
+      const useMockData = process.env.NEXT_PUBLIC_USE_MOCK_DATA === "false";
       const apiBaseUrl =
-        process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+        process.env.NEXT_PUBLIC_API_BASE_URL || "https://coastal-shoreline-project-back-end-host-production.up.railway.app";
 
       let response;
 
@@ -264,7 +289,7 @@ const ModelDemoPage = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Choose between short-term (7-day) or long-term (1-month)
+              Choose between short-term (7-day) or long-term (100-years)
               predictions to see how our AI analyzes coastal erosion patterns
             </p>
           </div>
